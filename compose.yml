@@ -1,0 +1,58 @@
+# Stag'SIO : environnement de développement, le même pour tout le semestre.
+#
+# Démarrer (le premier lancement construit l'image PHP) :
+#     docker compose up -d --build
+# Installer les dépendances (après chaque clonage du dépôt) :
+#     docker compose exec web composer install
+# Ouvrir :
+#     http://localhost:8282          le site
+#     http://localhost:8028          les mails de test (Mailpit, à partir de la séance 7)
+# Arrêter en gardant la base :      docker compose down
+# Repartir d'une base vierge :      docker compose down -v
+#
+# Les mots de passe ci-dessous sont des valeurs de développement. Ils sont écrits
+# en clair dans ce fichier pour démarrer simplement : la séance 10 les en sort.
+services:
+  web:
+    build: .
+    ports:
+      - "8282:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: stagsio
+      DB_USER: stagsio
+      DB_PASSWORD: stagsio-dev
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stagsio
+      POSTGRES_USER: stagsio
+      POSTGRES_PASSWORD: stagsio-dev
+    ports:
+      # 5434 sur le poste, pour DBeaver : le 5432 est pris par la pile commune.
+      - "5434:5432"
+    volumes:
+      - donnees:/var/lib/postgresql/data
+      # Les scripts .sql de base/ sont joués une seule fois, à la création de la
+      # base, dans l'ordre alphabétique. Le dossier reste vide jusqu'à la séance 5.
+      - ./base:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stagsio -d stagsio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  mail:
+    image: axllent/mailpit
+    ports:
+      - "8028:8025"
+
+volumes:
+  donnees:

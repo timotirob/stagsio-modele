@@ -1,0 +1,7 @@
+# Ces fichiers sont lus dans des conteneurs Linux : ils restent en fins de ligne
+# LF, même quand Git les extrait sur un poste Windows (core.autocrlf=true).
+*.sh        text eol=lf
+*.yml       text eol=lf
+*.sql       text eol=lf
+Dockerfile  text eol=lf
+.env        text eol=lf
