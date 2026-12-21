@@ -11,7 +11,7 @@
 # Repartir d'une base vierge :      docker compose down -v
 #
 # Les mots de passe ci-dessous sont des valeurs de développement. Ils sont écrits
-# en clair dans ce fichier pour démarrer simplement : la séance 10 les en sort.
+# en clair dans ce fichier pour démarrer simplement : la séance 9 les en sort.
 services:
   web:
     build: .
