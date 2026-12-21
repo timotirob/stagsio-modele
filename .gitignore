@@ -1,7 +1,7 @@
 # Bibliothèques installées par Composer : « composer install » les réinstalle.
 /vendor/
 
-# Secrets et réglages propres à chaque poste (séance 10).
+# Secrets et réglages propres à chaque poste (séance 9).
 .env
 
 # Réglages des éditeurs.
